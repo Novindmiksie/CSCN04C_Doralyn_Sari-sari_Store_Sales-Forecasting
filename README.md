@@ -35,3 +35,5 @@ Open `http://localhost:5173`. The frontend expects the API at `http://localhost:
 ## Sales data
 
 The app reads and updates `backend/Doralyn_Sari-Sari-Store_Total Sales - Sheet1.csv`. Sales CSV files and holdout split data are intentionally excluded from GitHub. To run the app with the store data, place the authorized CSV at that path locally. Do not commit or upload the sales CSV or derived sales evaluation results.
+
+See [CSV_DATA_SETUP.txt](CSV_DATA_SETUP.txt) for steps to download the private data from the group's Google Drive and run the app locally.

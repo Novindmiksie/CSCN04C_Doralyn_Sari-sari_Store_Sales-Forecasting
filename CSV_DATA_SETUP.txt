@@ -1,0 +1,62 @@
+DORALYN SARI-SARI STORE SALES APP
+LOCAL CSV SETUP GUIDE
+
+The GitHub repository contains the app code, but it does not contain sales CSV files. Git ignores every CSV so store data stays out of GitHub. Each person who runs the app must download an authorized copy from the group's Google Drive.
+
+1. GET THE APP CODE
+
+Clone the repository, or open the copy you already cloned:
+
+https://github.com/Novindmiksie/CSCN04C_Doryn_Sari-sari_Store_Sales-Forecasting
+
+2. DOWNLOAD A LOCAL COPY OF THE SALES DATA
+
+Open the group's shared Google Drive folder and download the source sales CSV to your computer. Use a local working copy. Do not put the app's data file inside a Google Drive for Desktop synced folder unless you intend app changes to sync back to the shared file. The app saves new, edited, and deleted records to its CSV.
+
+In the app folder, create or open the backend folder and place the source file there with this exact name:
+
+backend/Doralyn_Sari-Sari-Store_Total Sales - Sheet1.csv
+
+Keep the CSV headers Date and total_sales_php. The note and source columns may also be present. Keep the dates in YYYY-MM-DD format and sales amounts numeric. Do not rename or reformat the file.
+
+3. OPTIONAL: COPY THE PAPER EVALUATION SPLIT
+
+The dashboard only needs the source sales CSV above. If you are reproducing the paper's 80/20 evaluation, download the two split files from the group's Google Drive and place them in:
+
+backend/data_splits/training_80.csv
+backend/data_splits/evaluation_20.csv
+
+The first file contains 230 training records. The second contains 56 held-out evaluation records. Keep the evaluation records out of training when calculating paper metrics. These files are also excluded from GitHub.
+
+4. START THE BACKEND
+
+Open a terminal in the app folder and run:
+
+cd backend
+python3 -m pip install fastapi uvicorn pandas numpy scikit-learn
+python3 -m uvicorn main:app --reload --port 8000
+
+Leave this terminal running.
+
+5. START THE FRONTEND
+
+Open a second terminal in the app folder and run:
+
+cd frontend
+npm install
+npm run dev
+
+Open http://localhost:5173 in a browser. Keep both terminal windows running while you use the app.
+
+PRIVACY REMINDER
+
+The app writes data changes to the local CSV. Google Drive remains the team's shared copy only if you downloaded the CSV to a non-synced local folder. Do not use git add -f on a CSV file. Confirm CSVs are ignored with:
+
+git check-ignore backend/"Doralyn_Sari-Sari-Store_Total Sales - Sheet1.csv"
+
+TROUBLESHOOTING
+
+- If the page says it cannot load sales history, confirm the CSV is in backend/ with the exact filename above, then restart the backend.
+- If the page cannot reach the sales service, check that the backend terminal is still running on port 8000.
+- If the app page does not open, check that the frontend terminal is running and use the URL it prints; it is normally http://localhost:5173.
+- If a teammate edits data, those changes affect only that person's local CSV unless they deliberately use a Drive-synced file.
