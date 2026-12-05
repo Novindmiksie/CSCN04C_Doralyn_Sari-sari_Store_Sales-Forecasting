@@ -1,8 +1,7 @@
 DORALYN SARI-SARI STORE SALES APP
-PROFESSOR QUICK START
 
 1. Download the app from GitHub:
-https://github.com/Novindmiksie/CSCN04C_Doryn_Sari-sari_Store_Sales-Forecasting
+https://github.com/Novindmiksie/CSCN04C_Doralyn_Sari-sari_Store_Sales-Forecasting
 
 2. Download the sales CSV from the shared Google Drive folder. Save it in the app's backend folder with this exact name:
 backend/Doralyn_Sari-Sari-Store_Total Sales - Sheet1.csv
